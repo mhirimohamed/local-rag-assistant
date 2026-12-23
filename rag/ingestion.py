@@ -60,24 +60,6 @@ def _lc_load_and_split(files: List[gr.File]) -> List[Document]:
                 loader = TextLoader(path)
                 pages = loader.load()
 
-        # else:
-        #     # Extension non listée : on tente comme du texte UTF-8, puis fallback
-        #     try:
-        #         loader = TextLoader(path, encoding="utf-8")
-        #         pages = loader.load()
-        #     except Exception:
-        #         loader = TextLoader(path)
-        #         pages = loader.load()
-
-      #  except Exception:
-            # Fallback ultime : lecture brute en UTF-8 (ignore) pour ne pas bloquer tout le lot
-      #      try:
-      #          with open(path, "rb") as fh:
-      #              raw = fh.read().decode("utf-8", errors="ignore")
-      #          pages = [Document(page_content=raw, metadata={"source": os.path.basename(path)})]
-      #      except Exception:
-                # On ignore silencieusement ce fichier problématique
-      #          continue
 
         # Découpage + normalisation de la métadonnée "source"
         chunks = splitter.split_documents(pages)
